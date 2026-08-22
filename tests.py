@@ -3,17 +3,15 @@ from main import BooksCollector
 
 class TestBooksCollector:
 
-    def test_add_new_book_add_two_books(self):
-        collector=BooksCollector()
+    def test_add_new_book_add_two_books(self, collector):
 
         collector.add_new_book('Гордость и предубеждение и зомби')
         collector.add_new_book('Что делать, если ваш кот хочет вас убить')
 
         assert len(collector.get_books_genre()) == 2
 
-    def test_add_book_two_times(self):
-        collector=BooksCollector()
-
+    def test_add_book_two_times(self, collector):
+       
         collector.add_new_book('Приключения Тома Сойера')
         collector.add_new_book('Приключения Тома Сойера')
 
@@ -27,37 +25,32 @@ class TestBooksCollector:
         ('ГарриПоттер ГарриПоттер ГарриПоттер ГарриПоттер ГарриПоттер', False)
     ])
 
-    def test_add_new_book_length(self, name, expected):
-        collector=BooksCollector()
-
+    def test_add_new_book_length(self, name, expected, collector):
+        
         collector.add_new_book(name)
 
         assert (name in collector.get_books_genre()) == expected
 
-    def test_set_book_genre(self):
-        collector=BooksCollector()
-
+    def test_set_book_genre(self, collector):
+        
         collector.add_new_book('Приключения Тома Сойера')
         collector.set_book_genre('Приключения Тома Сойера', 'Комедии')
 
         assert collector.get_book_genre('Приключения Тома Сойера')=='Комедии'
 
-    def test_set_book_genre_invalid_genre(self):
-        collector=BooksCollector()
-
+    def test_set_book_genre_invalid_genre(self, collector):
+        
         collector.add_new_book('Приключения Тома Сойера')
         collector.set_book_genre('Приключения Тома Сойера', 'Приключения')
 
         assert collector.get_book_genre('Приключения Тома Сойера')==''
 
-    def test_get_book_genre(self):
-        collector=BooksCollector()
-
+    def test_get_book_genre(self, collector):
+       
         assert collector.get_book_genre('Вино из одуванчиков') is None
 
-    def test_get_books_with_specific_genre(self):
-        collector=BooksCollector()
-
+    def test_get_books_with_specific_genre(self, collector):
+        
         collector.add_new_book('Приключения Тома Сойера')
         collector.add_new_book('Вождь Краснокожих')
         collector.add_new_book('Трое в лодке, не считая собаки')
@@ -78,9 +71,8 @@ class TestBooksCollector:
             'Токийский Зодиак'
         ]
 
-    def test_get_books_genre(self):
-        collector=BooksCollector()
-
+    def test_get_books_genre(self, collector):
+        
         collector.add_new_book('Волшебник Изумрудного города')
         collector.add_new_book('Токийский Зодиак')
 
@@ -92,9 +84,8 @@ class TestBooksCollector:
             'Токийский Зодиак': 'Детективы'
         }
 
-    def test_get_books_for_children(self):
-        collector=BooksCollector()
-
+    def test_get_books_for_children(self, collector):
+        
         collector.add_new_book('Приключения Тома Сойера')
         collector.add_new_book('Волшебник Изумрудного города')
         collector.add_new_book('Токийский Зодиак')
@@ -108,9 +99,8 @@ class TestBooksCollector:
             'Волшебник Изумрудного города'
         ]
 
-    def test_add_book_in_favorites(self):
-        collector=BooksCollector()
-
+    def test_add_book_in_favorites(self, collector):
+        
         collector.add_new_book('Ходячий замок')
         collector.add_new_book('Тайная история')
         collector.add_new_book('О чем я говорю, когда говорю о беге')
@@ -123,9 +113,8 @@ class TestBooksCollector:
         'О чем я говорю, когда говорю о беге'
         ]   
 
-    def test_delete_book_from_favorites(self): 
-        collector=BooksCollector()
-
+    def test_delete_book_from_favorites(self, collector): 
+        
         collector.add_new_book('Тайная история')
         collector.add_new_book('О чем я говорю, когда говорю о беге')
 
@@ -138,9 +127,8 @@ class TestBooksCollector:
             'О чем я говорю, когда говорю о беге'
         ]   
 
-    def test_get_list_of_favorites_books(self):
-        collector=BooksCollector()
-
+    def test_get_list_of_favorites_books(self, collector):
+        
         collector.add_new_book('Ходячий замок')
         collector.add_book_in_favorites('Ходячий замок')
 
